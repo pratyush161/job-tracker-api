@@ -1,0 +1,9 @@
+-r requirements.txt
+pytest==9.2.0
+httpx==0.28.1
+# optional: bundles a throw-away PostgreSQL so the concurrency + migration tests run without Docker
+pgserver>=0.1.4
+pytest-cov==6.0.0
+ruff==0.8.4
+mypy==1.14.1
+pip-audit==2.7.3

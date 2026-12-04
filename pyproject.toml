@@ -1,0 +1,34 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+# Conservative, high-signal rule set: pycodestyle errors, pyflakes, bugbear, import sorting.
+select = ["E4", "E7", "E9", "F", "B", "I"]
+ignore = ["B008"]  # FastAPI's Depends()/Query() defaults in signatures are the documented pattern
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
+"scripts/**" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+exclude = ["migrations/", "tests/", "scripts/", "frontend/"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+omit = ["app/db/seed.py"]  # exercised by tests/test_seed.py but dominated by CLI plumbing
+
+[tool.coverage.report]
+# set fail_under once a baseline coverage figure has been measured in CI
+show_missing = true
